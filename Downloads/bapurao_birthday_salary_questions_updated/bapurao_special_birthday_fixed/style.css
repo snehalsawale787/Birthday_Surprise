@@ -1,0 +1,304 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  color: #fff;
+  background: radial-gradient(circle at top, #3b2500, #08030f 55%, #000);
+}
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 208, 90, .25), transparent 28%),
+    radial-gradient(circle at 80% 70%, rgba(255, 80, 170, .18), transparent 30%);
+  animation: glowMove 7s infinite alternate;
+}
+
+@keyframes glowMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.app {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 620px;
+  animation: fadeIn .7s ease;
+}
+
+.screen.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.royal-card, .question-card, .birthday-card {
+  width: 100%;
+  padding: 32px 24px;
+  border: 1px solid rgba(255, 215, 120, .35);
+  border-radius: 30px;
+  background: rgba(18, 10, 30, .72);
+  backdrop-filter: blur(18px);
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .55), inset 0 0 40px rgba(255, 210, 90, .08);
+}
+
+.crown {
+  font-size: 70px;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+h1 {
+  font-size: clamp(32px, 8vw, 58px);
+  color: #ffd76a;
+  text-shadow: 0 0 20px rgba(255, 218, 106, .7);
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: clamp(24px, 6vw, 38px);
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+
+p { color: #f7e9c0; font-size: 18px; margin-bottom: 22px; }
+
+.primary-btn, .ghost-btn, .gift-btn, .music-btn, .option-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 15px 24px;
+  margin: 8px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 800;
+  transition: .25s;
+}
+
+.primary-btn, .gift-btn {
+  color: #2b1400;
+  background: linear-gradient(135deg, #fff2a6, #ffb82e, #ff7a00);
+  box-shadow: 0 12px 30px rgba(255, 176, 40, .35);
+}
+
+.primary-btn:hover, .gift-btn:hover, .option-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.ghost-btn {
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.25);
+  position: relative;
+}
+
+.progress-wrap {
+  height: 10px;
+  background: rgba(255,255,255,.15);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffb82e, #ff4fc3);
+  transition: .4s;
+}
+
+.question-icon { font-size: 62px; margin-bottom: 12px; }
+
+.answer-box {
+  display: grid;
+  gap: 14px;
+}
+
+.option-btn {
+  width: 100%;
+  color: #fff;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255, 215, 120, .3);
+}
+
+.text-input {
+  width: 100%;
+  border: 1px solid rgba(255, 215, 120, .35);
+  border-radius: 18px;
+  padding: 17px;
+  font-size: 18px;
+  color: #fff;
+  outline: none;
+  background: rgba(255,255,255,.1);
+  margin-bottom: 15px;
+}
+
+.gift-shake {
+  font-size: 100px;
+  animation: shake 1s infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(8deg); }
+  50% { transform: rotate(-8deg); }
+  75% { transform: rotate(6deg); }
+}
+
+.birthday-screen {
+  max-width: 780px;
+}
+
+.birthday-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.birthday-title { font-size: clamp(30px, 7vw, 54px); }
+
+.cake {
+  width: 190px;
+  height: 180px;
+  margin: 0 auto 18px;
+  position: relative;
+}
+
+.cake-bottom, .cake-mid, .cake-top {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 18px 18px 10px 10px;
+  box-shadow: inset 0 -8px rgba(0,0,0,.16);
+}
+
+.cake-bottom { bottom: 0; width: 190px; height: 60px; background: #ff7eb6; }
+.cake-mid { bottom: 54px; width: 150px; height: 52px; background: #ffd166; }
+.cake-top { bottom: 100px; width: 110px; height: 45px; background: #7bdff2; }
+
+.candle {
+  position: absolute;
+  bottom: 142px;
+  left: 50%;
+  width: 14px;
+  height: 45px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(45deg, #fff 0 6px, #ff4d6d 6px 12px);
+  border-radius: 8px;
+}
+
+.flame {
+  position: absolute;
+  bottom: 184px;
+  left: 50%;
+  width: 24px;
+  height: 34px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #fff7a6 10%, #ffb703 45%, #fb5607 80%);
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+  animation: flicker .22s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1); opacity: .85; }
+  to { transform: translateX(-50%) scale(1.15); opacity: 1; }
+}
+
+.type-message {
+  min-height: 130px;
+  font-size: clamp(18px, 4vw, 24px);
+  line-height: 1.55;
+  color: #fff7d6;
+}
+
+.gift-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 24px;
+  color: #3b2400;
+  background: linear-gradient(135deg, #fff8d6, #ffd166);
+  animation: pop .55s ease;
+}
+
+.gift-card h3 { font-size: 26px; margin-bottom: 10px; }
+.gift-card p { color: #3b2400; }
+.hidden { display: none; }
+
+.music-btn {
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.25);
+}
+
+.balloons span {
+  position: fixed;
+  bottom: -70px;
+  font-size: 48px;
+  animation: balloonUp 8s infinite linear;
+  z-index: 4;
+}
+.balloons span:nth-child(1) { left: 8%; animation-delay: 0s; }
+.balloons span:nth-child(2) { left: 25%; animation-delay: 1.5s; }
+.balloons span:nth-child(3) { left: 55%; animation-delay: .5s; }
+.balloons span:nth-child(4) { left: 75%; animation-delay: 2.5s; }
+.balloons span:nth-child(5) { left: 90%; animation-delay: 1s; }
+
+@keyframes balloonUp {
+  from { transform: translateY(0) rotate(0); opacity: 1; }
+  to { transform: translateY(-120vh) rotate(25deg); opacity: 0; }
+}
+
+@keyframes pop {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 520px) {
+  .royal-card, .question-card, .birthday-card { padding: 26px 16px; border-radius: 24px; }
+  .primary-btn, .ghost-btn, .gift-btn, .music-btn, .option-btn { font-size: 15px; padding: 14px 18px; }
+  body { overflow-y: auto; }
+}
+
+.positive-answer {
+  box-shadow: 0 10px 25px rgba(46, 255, 142, .12);
+}
+
+.negative-answer {
+  opacity: .72;
+  cursor: not-allowed;
+  border-color: rgba(255, 80, 110, .45);
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+.negative-answer::after {
+  content: "  🔒";
+}

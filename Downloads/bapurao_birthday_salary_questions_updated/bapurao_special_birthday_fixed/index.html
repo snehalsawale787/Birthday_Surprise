@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ in terms of opportunities</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <canvas id="confettiCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <main class="app">
+    <section id="welcomeScreen" class="screen active">
+      <div class="royal-card">
+        <div class="crown">👑</div>
+        <h1>A Special Surprise</h1>
+        <p>For Bapurao Apparao Patil</p>
+        <button class="primary-btn" onclick="startJourney()">Tap to Begin ✨</button>
+      </div>
+    </section>
+
+    <section id="questionScreen" class="screen">
+      <div class="progress-wrap">
+        <div id="progressBar"></div>
+      </div>
+      <div class="question-card">
+        <div id="questionIcon" class="question-icon">👋</div>
+        <h2 id="questionText"></h2>
+        <div id="answerBox" class="answer-box"></div>
+      </div>
+    </section>
+
+    <section id="readyScreen" class="screen">
+      <div class="question-card surprise-card">
+        <div class="gift-shake">🎁</div>
+        <h2>Are you ready for your surprise?</h2>
+        <p class="hint">Choose wisely 😄</p>
+        <div class="ready-buttons">
+          <button class="primary-btn" onclick="showBirthdayPage()">YES 😍</button>
+          <button id="noBtn" class="ghost-btn">NO 🙈</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="birthdayScreen" class="screen birthday-screen">
+      <div class="balloons">
+        <span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span>
+      </div>
+
+      <div class="birthday-card">
+        <div class="cake">
+          <div class="flame"></div>
+          <div class="candle"></div>
+          <div class="cake-top"></div>
+          <div class="cake-mid"></div>
+          <div class="cake-bottom"></div>
+        </div>
+
+        <h1 class="birthday-title">🎉 Happy Birthday 🎉</h1>
+        <h2>Bapurao Apparao Patil</h2>
+        <p id="typeMessage" class="type-message"></p>
+
+        <button class="gift-btn" onclick="openGift()">Open Your Birthday Gift 🎁</button>
+
+        <div id="giftCard" class="gift-card hidden">
+          <h3>Dear Bapurao,</h3>
+          <p>
+            Wishing you a wonderful birthday! May this year bring you your dream job,
+            better opportunities, great success, happiness, good health, and lots of HR calls.
+            Keep believing in yourself — your best chapter is coming soon! 🚀
+          </p>
+          <strong>Enjoy your special day! 🎂✨</strong>
+        </div>
+
+        <button class="music-btn" onclick="toggleMusic()" id="musicBtn">Pause Music 🔇</button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="realBirthdayMusic" preload="auto" loop>
+    <source src="music/birthday_song.wav" type="audio/wav" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
